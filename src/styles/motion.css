@@ -18,7 +18,6 @@
 
 @media (max-width: 900px) {
   .hero-grid { gap: 36px; grid-template-columns: minmax(0, 1fr) 200px; }
-  .about-grid { grid-template-columns: 1fr; gap: 46px; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metric { border-bottom: 1px solid var(--rule-soft); }
   .metric:nth-child(2n) { border-right: none; }

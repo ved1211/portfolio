@@ -167,6 +167,25 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
   <div class="wrap">
     <h2 class="sec-h2 rv">Selected work</h2>
 
+    <!-- Featured: the one piece with a live site to show. Every claim here is from the CV.
+         The screenshot is the live home page (public/assets/work/tum-businessgame.jpg). -->
+    <article class="work-feature rv">
+      <a class="work-shot" href="https://www.tum-businessgame.com/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <img class="work-img" src="assets/work/tum-businessgame.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+      </a>
+      <div class="work-body">
+        <p class="work-org">TUM Business Game</p>
+        <h3 class="work-title">A competition website, rebuilt and measured</h3>
+        <dl class="work-rows">
+          <div><dt>Problem</dt><dd>Visitors dropped off between their first visit and registration.</dd></div>
+          <div><dt>What I did</dt><dd>Moved the site from Squarespace to a custom build with a CMS, then A/B tested posts and calls to action.</dd></div>
+          <div><dt>Result</dt><dd><b class="work-n">+25%</b> engagement and registrations. Board members can now publish on their own.</dd></div>
+        </dl>
+        <div class="tags"><span class="tag">Astro</span><span class="tag">UTM tracking</span><span class="tag">A/B testing</span></div>
+        <a class="case-link" href="https://www.tum-businessgame.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
     <!-- Add the three screenshots together: the cards share rows, so a card with no image
          shows a blank band next to one that has it. -->
     <div class="work-grid">
@@ -287,7 +306,7 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
       <div class="rv">
         <article class="an-card" id="proj-delivery-flow">
           <div class="an-top">
-            <span class="sys-i">01 / DELIVERY FLOW</span>
+            <span class="sys-i">DELIVERY FLOW</span>
             <span class="an-tag">Simulated data</span>
           </div>
           <h3 class="sys-n">Where the work waits</h3>
@@ -302,7 +321,7 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
       <div class="rv">
         <article class="an-card" id="proj-supplier-performance">
           <div class="an-top">
-            <span class="sys-i">02 / SUPPLIER PERFORMANCE</span>
+            <span class="sys-i">SUPPLIER PERFORMANCE</span>
             <span class="an-tag">Simulated data</span>
           </div>
           <h3 class="sys-n">Which suppliers can we rely on?</h3>
@@ -320,6 +339,7 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
 </section>
 
 <!-- ═══════════ EXPERIENCE ═══════════ -->
+<!-- Titles only, no role descriptions (Ved removed them from LinkedIn too). The CV has the detail. -->
 <section id="experience" class="band">
   <div class="wrap">
     <h2 class="sec-h2 rv">Experience</h2>
@@ -327,117 +347,40 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
     <div class="rv">
       <article class="job" id="exp-tum">
         <div class="job-when">May 2026 – Present<span class="job-where">Munich, Germany (remote)</span></div>
-        <div>
-          <h3 class="job-role">Website Marketing Manager (Voluntary) <span>· TUM Business Game</span></h3>
-          <ul class="job-pts">
-            <li>
-              Rebuilt the competition website from Squarespace to a custom site on Vercel, with a
-              <button type="button" class="term" aria-describedby="g-cms">CMS</button><span hidden id="g-cms">A content management system (CMS) lets people edit a website's pages and posts without touching any code.</span>
-              so board members can publish on their own.
-            </li>
-            <li>
-              Set up <button type="button" class="term" aria-describedby="g-utm">UTM tracking</button><span hidden id="g-utm">UTM tracking adds short tags to links so analytics tools can tell which channel or post brought each visitor.</span>
-              and <button type="button" class="term" aria-describedby="g-ab">A/B tested</button><span hidden id="g-ab">An A/B test shows two versions of something to similar audiences and measures which one performs better.</span>
-              posts and calls to action, raising registrations by 25%.
-            </li>
-          </ul>
-        </div>
+        <h3 class="job-role">Website Marketing Manager (Voluntary) <span>· TUM Business Game</span></h3>
       </article>
 
       <article class="job" id="exp-superagi">
         <div class="job-when">Dec 2024 – Jun 2025<span class="job-where">Palo Alto, USA (remote)</span></div>
-        <div>
-          <h3 class="job-role">Technical Program Manager <span>· SuperAGI</span></h3>
-          <ul class="job-pts">
-            <li>
-              Managed delivery across 6 AI products and reported weekly to 10+ stakeholders on progress,
-              risks and dependencies.
-            </li>
-            <li>
-              Introduced 2-week <button type="button" class="term" aria-describedby="g-scrum">Scrum</button><span hidden id="g-scrum">Scrum is a way of working in which a team plans, builds and reviews work in short, fixed cycles called sprints.</span>
-              sprints and <button type="button" class="term" aria-describedby="g-rice">RICE</button><span hidden id="g-rice">RICE scores each idea by reach, impact, confidence and effort, so different ideas can be compared on one scale.</span>
-              / <button type="button" class="term" aria-describedby="g-moscow">MoSCoW</button><span hidden id="g-moscow">MoSCoW sorts requirements into must have, should have, could have and won't have this time.</span>
-              prioritisation, raising task completion by 30%.
-            </li>
-          </ul>
-        </div>
+        <h3 class="job-role">Technical Program Manager <span>· SuperAGI</span></h3>
       </article>
 
       <article class="job" id="exp-greenox">
         <div class="job-when">Aug – Nov 2024<span class="job-where">Mumbai, India</span></div>
-        <div>
-          <h3 class="job-role">Junior Project Manager <span>· Greenox Tech</span></h3>
-          <ul class="job-pts">
-            <li>Ran weekly syncs across design, engineering and sales to track milestones and risks.</li>
-            <li>
-              Improved <button type="button" class="term" aria-describedby="g-gtm">go-to-market</button><span hidden id="g-gtm">Go-to-market is the work needed to launch a product or service to customers, from planning to release.</span>
-              timelines by 25%.
-            </li>
-          </ul>
-        </div>
+        <h3 class="job-role">Junior Project Manager <span>· Greenox Tech</span></h3>
       </article>
 
       <article class="job" id="exp-maestro">
         <div class="job-when">Oct 2020 – Sep 2026<span class="job-where">Mumbai, India (remote from Germany since 2025)</span></div>
-        <div>
-          <h3 class="job-role">Founding Member and Project Manager <span>· Maestro Music Institute</span></h3>
-          <ul class="job-pts">
-            <li>One of 3 founders, growing the institute to 3 branches across operations, tech and sales.</li>
-            <li>Led development of the recorded-lessons app and built the Maestro Hub scheduling app.</li>
-          </ul>
-        </div>
+        <h3 class="job-role">Founding Member and Project Manager <span>· Maestro Music Institute</span></h3>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ═══════════ ABOUT ═══════════ -->
+<!-- The Skills grid came off (Nov 2026): the tags on each work card show the tools in use. -->
 <section id="about" class="band">
   <div class="wrap">
-    <div class="about-grid">
-      <div class="bio rv">
-        <h2 class="sec-h2" style="margin-bottom:26px">About</h2>
-        <p>
-          I studied Electronics &amp; Computer Science in Mumbai and published research at IEEE AECE
-          2024. Along the way I realised I enjoy organising teams and fixing slow processes more than
-          building hardware. Now I'm doing an M.Sc. in Digital Innovation Management in Neu&#8209;Ulm.
-        </p>
-      </div>
-
-      <div class="rv skills" id="skills">
-        <h3 class="skills-h">Skills</h3>
-        <div class="skill-block">
-          <h4 class="skill-h">Delivery</h4>
-          <ul class="skill-list">
-            <li><span class="skill">Agile Scrum</span></li>
-            <li><span class="skill">Sprint planning</span></li>
-            <li><span class="skill">PRDs &amp; backlog</span></li>
-            <li><span class="skill">RICE / MoSCoW</span></li>
-            <li><span class="skill">Stakeholder reporting</span></li>
-          </ul>
-        </div>
-        <div class="skill-block">
-          <h4 class="skill-h">Data</h4>
-          <ul class="skill-list">
-            <li><span class="skill">SQL</span></li>
-            <li><span class="skill">Power BI</span></li>
-            <li><span class="skill">Excel</span></li>
-            <li><span class="skill">Dashboards</span></li>
-            <li><span class="skill">A/B testing</span></li>
-          </ul>
-        </div>
-        <div class="skill-block">
-          <h4 class="skill-h">Tools</h4>
-          <ul class="skill-list">
-            <li><span class="skill">Jira</span></li>
-            <li><span class="skill">Confluence</span></li>
-            <li><span class="skill">Notion</span></li>
-            <li><span class="skill">n8n / Zapier</span></li>
-            <li><span class="skill">Claude Code</span></li>
-          </ul>
-        </div>
-        <p class="langs-line">Languages: English (C1), German (B1)</p>
-      </div>
+    <div class="bio rv">
+      <h2 class="sec-h2">About</h2>
+      <p>
+        In 2020, while starting my Electronics &amp; Computer Science degree in Mumbai, I co&#8209;founded
+        Maestro Music Institute with two others. I covered operations, technology, sales and teaching
+        as it grew to 3 branches. Along the way I realised I enjoy organising teams and fixing slow
+        processes more than building hardware. Now I'm doing an M.Sc. in Digital Innovation
+        Management in Neu&#8209;Ulm.
+      </p>
     </div>
   </div>
 </section>
@@ -468,7 +411,6 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
         <div class="job-when">Case study<span class="job-where">SAP &amp; Dimplex</span></div>
         <div>
           <h3 class="edu-deg"><button type="button" class="term" aria-describedby="g-datasphere">SAP Datasphere</button><span hidden id="g-datasphere">SAP Datasphere is SAP's cloud service for bringing a company's data together in one place for reporting and analysis.</span> adoption in procurement</h3>
-          <div class="edu-school">Interviewed an SAP Product Manager and a Dimplex Supply Chain Coordinator on how a central data platform changes procurement reporting.</div>
         </div>
       </article>
 
@@ -476,7 +418,6 @@ if(d)document.documentElement.className='dark';}catch(e){}})();
         <div class="job-when">University project<span class="job-where">Paltech, Germany</span></div>
         <div>
           <h3 class="edu-deg">EU <button type="button" class="term" aria-describedby="g-cra">Cyber Resilience Act</button><span hidden id="g-cra">The Cyber Resilience Act (EU Regulation 2024/2847) is an EU law that sets cybersecurity requirements for products with digital elements.</span> compliance analysis</h3>
-          <div class="edu-school">Mapped each requirement for Paltech's autonomous field robot to its compliance status, evidence and open actions.</div>
         </div>
       </article>
 

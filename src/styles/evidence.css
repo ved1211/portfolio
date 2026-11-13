@@ -37,12 +37,6 @@
 }
 #tip .tip-h:empty { display: none; }
 
-/* skills: three plain groups */
-.skills-h { font-size: 1rem; font-weight: 600; margin-bottom: 18px; }
-ul.skill-list { list-style: none; }
-.skill { display: inline-flex; align-items: center; }
-.langs-line { font-size: .9rem; color: var(--ink-2); }
-
 /* where an evidence link lands */
 .job, .edu { scroll-margin-top: 88px; }
 .job-pts li.flash, .edu.flash {
