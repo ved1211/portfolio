@@ -4,20 +4,22 @@
    The figure's colours are fixed (it is a person, not UI), except the
    outline, which only shows in dark mode so the black T-shirt stays visible. */
 :root {
-  --ved-skin: #C68B64;
-  --ved-shade: #A66E4B;
-  --ved-hair: #221E1B;
+  --ved-skin: #D49A7A;
+  --ved-shade: #B07458;
+  --ved-hair: #1C191A;
   --ved-tee: #1F2321;
   --ved-jeans: #34475D;
   --ved-shoe: #F3F3EE;
   --ved-edge: transparent;
   --ved-hair-edge: transparent;
+  --ved-hair-line: transparent;
 }
 html.dark {
   --ved-tee: #262B28;
   --ved-jeans: #3E5571;
   --ved-edge: rgba(233,238,233,0.38);
   --ved-hair-edge: rgba(233,238,233,0.16);
+  --ved-hair-line: rgba(233,238,233,0.22);
 }
 
 #intro {
@@ -40,9 +42,15 @@ html.dark {
 .ved .brow { fill: none; stroke: var(--ved-hair); stroke-width: 3.6; stroke-linecap: round; }
 .ved .eye { fill: #1F1A17; }
 .ved .eye-hi { fill: #FFFFFF; }
-.ved .cheek { fill: #E0846F; opacity: .28; }
+.ved .fade { fill: var(--ved-hair); opacity: .6; }
+.ved .stubble { fill: var(--ved-hair); opacity: .08; }
+.ved .stache { fill: none; stroke: var(--ved-hair); stroke-width: 1.8; stroke-linecap: round; opacity: .45; }
+.ved .beard { fill: var(--ved-hair); opacity: .24; }
+/* the curly top: the back copy carries the outline, the front copy hides the inner lines */
+.ved .hair-edge .hair { stroke: var(--ved-hair-line); stroke-width: 2.4; }
+.ved .hair-fill .hair { stroke: none; }
 .ved .nose { fill: none; stroke: var(--ved-shade); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ved .mouth-smile { fill: none; stroke: #5B2B22; stroke-width: 2.6; stroke-linecap: round; }
+.ved .mouth-smile { fill: none; stroke: #6B352B; stroke-width: 2.2; stroke-linecap: round; }
 .ved .mouth { fill: #5B2B22; }
 .ved .tongue { fill: #D0655B; }
 .ved .mouth-open { opacity: 0; }

@@ -1,0 +1,89 @@
+/* ── Scrolling ────────────────────────────────────────────
+   Two layers, both off for readers who ask for reduced motion:
+
+   1. Stacked sections (home page only). src/lib/stack.ts adds html.stack,
+      sets each section's sticky top (--stick) and how far the next section
+      covers it (--cover, 0 to 1). Each section then slides up over the last,
+      and the held one dims and steps back.
+
+   2. Scroll-linked motion (every page). Headings wipe in, cards rise, diagram
+      lines draw and roadmap bars grow, all tied to the scroll position rather
+      than a timer, so nothing makes the reader wait. Browsers without scroll
+      timelines keep the short fade from motion.css instead. */
+
+/* 1 ── Stacked sections */
+html.stack main > :is(header, section):not(:last-child) { position: sticky; top: var(--stick, 0px); }
+html.stack main > section {
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -28px 60px -40px rgba(0, 0, 0, .45);
+}
+html.stack main > :is(header, section)::after {
+  content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  border-radius: inherit; background: #000;
+  opacity: calc(var(--cover, 0) * .5);
+}
+html.stack main > .covered {
+  transform: scale(calc(1 - var(--cover, 0) * .06));
+  transform-origin: 50% calc(100% - 50vh);
+}
+/* stack.ts switches holding off for one synchronous measure, before any paint */
+html.stack.stack-measure main > :is(header, section) { position: relative; top: auto; transform: none; }
+
+@media (max-width: 760px) {
+  html.stack main > section { border-radius: 20px 20px 0 0; }
+}
+
+/* 2 ── Scroll-linked motion */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* these replace the timed fade from motion.css */
+    html.rv-on .rv:not(.in) { opacity: 1; }
+    html.rv-on .rv { transition: none; }
+    .rv { animation: fx-fade linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+
+    /* reading progress, a thin line under the nav */
+    #nav::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--signal); transform-origin: 0 50%;
+      animation: fx-grow linear both; animation-timeline: scroll(root);
+    }
+
+    /* section headings wipe in from the left */
+    .sec-h2, .contact-h {
+      animation: fx-wipe linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+
+    /* cards, rows and figures rise into place */
+    .work-feature, .work, .an-card, .edu, .crow, .pj-fig, .road-row {
+      animation: fx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%;
+    }
+
+    /* the featured screenshot moves a little slower than the page */
+    .work-feature .work-img {
+      animation: fx-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
+    }
+
+    /* diagram lines draw, then their arrowheads appear */
+    .vz-line { animation: fx-draw linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .vz-head { animation: fx-fade linear both; animation-timeline: view(); animation-range: entry 80% entry 100%; }
+
+    /* roadmap bars grow from their start date, the planned part after */
+    .road-bar { animation: fx-grow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .road-plan { animation: fx-grow linear both; animation-timeline: view(); animation-range: entry 60% entry 100%; }
+  }
+}
+
+@keyframes fx-fade { from { opacity: 0; } }
+@keyframes fx-grow { from { transform: scaleX(0); } }
+@keyframes fx-wipe {
+  from { clip-path: inset(-20% 100% -20% 0); translate: -28px 0; }
+  to { clip-path: inset(-20% 0 -20% 0); translate: 0 0; }
+}
+@keyframes fx-rise { from { opacity: 0; translate: 0 56px; scale: .97; } }
+@keyframes fx-draw { from { stroke-dashoffset: 1; } }
+@keyframes fx-drift {
+  from { transform: scale(1.12) translateY(-4%); }
+  to { transform: scale(1.12) translateY(4%); }
+}

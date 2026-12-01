@@ -6,6 +6,7 @@ import './styles/motion.css';
 import './styles/game.css';
 import './styles/evidence.css';
 import './styles/intro.css';
+import './styles/scrollfx.css';
 
 import { $ } from './lib/env';
 import { initTheme } from './lib/theme';
@@ -14,6 +15,8 @@ import { initNav } from './lib/nav';
 import { initScroll, initReveal } from './lib/scroll';
 import { initIntro, initHeroVed } from './lib/intro';
 import { initEvidence } from './lib/evidence';
+import { initStack } from './lib/stack';
+import { initRoadmap } from './lib/roadmap';
 import { initBackground } from './three/background';
 import { initVoxelUI } from './three/voxel/ui';
 
@@ -25,6 +28,8 @@ initScroll();
 initReveal();
 initHeroVed();
 initEvidence();
+initRoadmap();
+initStack();
 
 /**
  * The dotted background: 'dim' draws a faint lattice, 'off' leaves the page

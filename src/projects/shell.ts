@@ -4,6 +4,7 @@ import '../styles/layout.css';
 import '../styles/sections.css';
 import '../styles/motion.css';
 import '../styles/project.css';
+import '../styles/scrollfx.css';
 
 import { $ } from '../lib/env';
 import { initTheme } from '../lib/theme';

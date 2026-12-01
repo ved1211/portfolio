@@ -21,6 +21,7 @@
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metric { border-bottom: 1px solid var(--rule-soft); }
   .metric:nth-child(2n) { border-right: none; }
+  .metric:nth-child(2n+1) { padding-left: 0; }
   .metric:nth-last-child(-n+2) { border-bottom: none; }
 }
 
@@ -32,7 +33,7 @@
   #hero { padding: 128px 0 72px; }
   .band { padding: 76px 0; }
   .metrics { margin-top: 58px; }
-  .metric { padding: 24px 18px 24px 0; }
+  .metric { padding: 24px 18px 24px 20px; }
 
   .job, .edu { grid-template-columns: 1fr; gap: 0; }
   .job-when { padding-top: 0; margin-bottom: 10px; line-height: 1.5; }
@@ -48,6 +49,7 @@
 @media (max-width: 420px) {
   .metrics { grid-template-columns: 1fr; }
   .metric { border-right: none; }
+  .metric:nth-child(n) { padding-left: 0; }
   .metric:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
   .metric:last-child { border-bottom: none; }
 }

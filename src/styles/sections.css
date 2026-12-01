@@ -81,7 +81,9 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
   margin-top: 84px;
 }
-.metric { padding: 30px 26px 30px 0; border-right: 1px solid var(--rule-soft); }
+/* Each number sits 28px in from the divider on its left; the first one starts flush. */
+.metric { padding: 30px 26px 30px 28px; border-right: 1px solid var(--rule-soft); }
+.metric:first-child { padding-left: 0; }
 .metric:last-child { border-right: none; }
 .metric-n {
   font-family: var(--font-display);
@@ -144,7 +146,7 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
   transition: border-color .3s ease, box-shadow .35s ease;
 }
 .work-feature:hover { border-color: var(--rule); box-shadow: var(--shadow); }
-.work-shot { display: block; min-height: 300px; border-right: 1px solid var(--rule-soft); }
+.work-shot { display: block; min-height: 300px; overflow: hidden; border-right: 1px solid var(--rule-soft); }
 .work-feature .work-img { height: 100%; aspect-ratio: auto; object-position: left top; border-bottom: 0; }
 .work-feature .work-body { display: flex; grid-row: auto; padding: 30px 30px 28px; }
 .work-feature .work-rows { display: grid; grid-row: auto; grid-template-rows: none; }
@@ -158,6 +160,18 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
   .work-feature .work-img { height: auto; aspect-ratio: 16 / 9; }
   .work-feature .work-body { padding: 22px 22px 24px; }
 }
+
+/* Work card diagrams: how each system runs, drawn from the card text until a screenshot exists */
+.work-viz { background: var(--paper-2); padding: 8px; }
+.work-viz svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.vz-node rect { fill: var(--card); stroke: var(--rule); stroke-width: 1; }
+.vz-ai rect { fill: var(--signal-bg); stroke: var(--signal); }
+.vz-t { font-family: var(--font-sans); font-size: 10.5px; fill: var(--ink-2); text-anchor: middle; }
+.vz-ai .vz-t { fill: var(--signal); font-weight: 600; }
+.vz-chip .vz-t { font-size: 9.5px; }
+.vz-note { font-size: 9.5px; fill: var(--ink-3); }
+.vz-line { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.vz-head { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .tag {
@@ -224,6 +238,61 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
 .job-where { display: block; color: var(--ink-3); }
 .job-role { font-size: 1.06rem; font-weight: 600; }
 .job-role span { color: var(--signal); font-weight: 500; }
+
+/* Experience roadmap: one row per role or degree, bars on a shared time axis.
+   Positions are months since January 2020; --span is the length of the axis. */
+.road { --span: 102; }
+.road-head, .road-row, .road-foot { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 32px; }
+.road-key { display: flex; gap: 18px; align-items: flex-end; padding-bottom: 8px; font-size: .78rem; color: var(--ink-3); }
+.k::before { content: ''; display: inline-block; width: 18px; height: 8px; margin-right: 7px; border-radius: 4px; vertical-align: 0; box-sizing: border-box; }
+.k-work::before { background: var(--signal); }
+.k-study::before { border: 1.5px solid var(--ink-2); }
+.road-axis { position: relative; height: 30px; }
+.road-axis span {
+  position: absolute; bottom: 8px; left: calc(var(--at) / var(--span) * 100%); padding-left: 5px;
+  font-size: .68rem; letter-spacing: .05em; color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
+.road-rows { list-style: none; border-top: 1px solid var(--rule); }
+.road-row { border-bottom: 1px solid var(--rule-soft); scroll-margin-top: 88px; }
+.road-label { padding: 16px 0; }
+.road-meta { font-size: .8rem; color: var(--ink-3); line-height: 1.45; margin-top: 3px; }
+.road-track {
+  position: relative;
+  background-image: linear-gradient(to right, var(--rule-soft) 1px, transparent 1px);
+  background-size: calc(100% * 12 / var(--span)) 100%;
+}
+/* the dashed "today" line runs through every row */
+.road-track::after {
+  content: ''; position: absolute; top: 0; bottom: -1px; left: calc(var(--now) / var(--span) * 100%);
+  border-left: 1px dashed var(--signal); opacity: .75;
+}
+.road-bar, .road-plan {
+  position: absolute; top: 50%; height: 12px; margin-top: -6px; box-sizing: border-box;
+  left: calc(var(--s) / var(--span) * 100%);
+  width: calc((var(--e) - var(--s)) / var(--span) * 100%);
+  border-radius: 6px; background: var(--signal); transform-origin: 0 50%;
+  transition: box-shadow .2s ease;
+}
+.study .road-bar { background: transparent; border: 1.5px solid var(--ink-2); }
+.has-plan .road-bar { border-radius: 6px 0 0 6px; }
+.road-plan {
+  left: calc(var(--now) / var(--span) * 100%);
+  width: calc((var(--plan) - var(--now)) / var(--span) * 100%);
+  background: transparent; border: 1.5px dashed var(--ink-3); border-left: 0; border-radius: 0 6px 6px 0;
+}
+.road-row:hover .road-bar { box-shadow: 0 0 0 4px var(--signal-bg); }
+.road-foot { padding-top: 8px; }
+.road-today {
+  position: relative; left: calc(var(--now) / var(--span) * 100%); display: inline-block; width: max-content;
+  translate: -50% 0; font-size: .7rem; letter-spacing: .05em; color: var(--signal);
+}
+@media (max-width: 760px) {
+  .road-head, .road-row, .road-foot { grid-template-columns: minmax(0, 1fr); }
+  .road-label { padding: 14px 0 8px; }
+  .road-track { height: 22px; margin-bottom: 14px; }
+  .road-axis span:nth-child(even) { display: none; }
+  .road-foot > :first-child { display: none; }
+}
 
 /* ── About ────────────────────────────────────────────── */
 .bio .sec-h2 { margin-bottom: 26px; }
