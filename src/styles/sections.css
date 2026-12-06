@@ -3,34 +3,6 @@
 :where(#hero) { position: relative; } /* zero specificity, so the sticky stack still wins */
 #hero > .wrap { position: relative; z-index: 1; }
 
-/* Flashlight on the blueprint (src/lib/torch.ts). The default here is the
-   still version: the drawing at ~14% with a fixed soft spotlight behind the
-   headline. With .live the drawing drops to ~6% and the cursor lights it. */
-.torch { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--ink); --mx: 30%; --my: 42%; }
-.torch-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
-/* the drawing styles itself with SVG attributes, so its <use> copy keeps them */
-/* narrow screens: a fixed-size sheet in the lower corner, so its labels never sit behind the headline */
-@media (max-width: 760px) {
-  .torch-art { inset: auto -280px 0 auto; width: 900px; height: 500px; }
-}
-.torch-base { opacity: .14; }
-.torch-lit { opacity: 0; }
-.torch-glow {
-  position: absolute; inset: 0;
-  background: radial-gradient(circle 420px at var(--mx) var(--my), rgba(var(--field-sig), .07), transparent 70%);
-}
-.torch.live .torch-base { opacity: .06; }
-.torch.live .torch-glow { opacity: 0; transition: opacity .25s ease; }
-.torch.live .torch-lit {
-  opacity: 0; transition: opacity .25s ease;
-  -webkit-mask-image: radial-gradient(circle 140px at var(--mx) var(--my), black 0%, rgba(0,0,0,.55) 45%, transparent 100%);
-          mask-image: radial-gradient(circle 140px at var(--mx) var(--my), black 0%, rgba(0,0,0,.55) 45%, transparent 100%);
-}
-.torch.live .torch-glow {
-  background: radial-gradient(circle 180px at var(--mx) var(--my), rgba(var(--field-sig), .06), transparent 70%);
-}
-.torch.live.lit .torch-lit { opacity: .55; }
-.torch.live.lit .torch-glow { opacity: 1; }
 
 .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: var(--ink-3); margin-bottom: 34px; }
 .eyebrow .bar {
@@ -170,10 +142,10 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
 @media (min-width: 901px) {
   .work-grid { row-gap: 0; }
   .work, .work-body, .work-rows { display: grid; grid-template-rows: subgrid; }
-  .work { grid-row: span 8; }
+  .work { grid-row: span 7; }
   .work-img { grid-row: 1; }
-  .work-body { grid-row: 2 / span 7; }
-  .work-rows { grid-row: span 4; }
+  .work-body { grid-row: 2 / span 6; }
+  .work-rows { grid-row: span 3; }
   .work .tags { align-items: flex-start; align-content: flex-start; }
 }
 
@@ -313,7 +285,6 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
 .road-row { border-bottom: 1px solid var(--rule-soft); scroll-margin-top: 88px; }
 .road-label { padding: 16px 0; }
 .road-meta { font-size: .8rem; color: var(--ink-3); line-height: 1.45; margin-top: 3px; }
-.road-impact { font-size: .86rem; color: var(--ink-2); line-height: 1.5; margin-top: 6px; max-width: 46ch; }
 .road-track {
   position: relative;
   background-image: linear-gradient(to right, var(--rule-soft) 1px, transparent 1px);
@@ -355,7 +326,6 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
 /* ── About ────────────────────────────────────────────── */
 .bio .sec-h2 { margin-bottom: 26px; }
 .bio p { font-size: 1.01rem; color: var(--ink-2); line-height: 1.72; max-width: 62ch; }
-.bio p + p { margin-top: 16px; }
 .bio .bio-lead { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule-soft); font-size: .9rem; color: var(--ink); }
 .bio-lead-k { display: block; margin-bottom: 4px; font-family: var(--font-label); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 

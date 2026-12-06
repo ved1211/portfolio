@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,10 +17,12 @@
 <meta property="og:image:alt" content="Ved Gawade: I help product teams ship on time.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ved1211.github.io/portfolio/assets/og-image.png">
-<meta name="theme-color" content="#0B1D35">
+<meta name="theme-color" content="#EDE8DC">
 <script>
-/* Blueprint (dark) is the default; only a saved choice of light changes it, before first paint */
-(function(){try{if(localStorage.getItem('vg-theme')==='light')document.documentElement.className='';}catch(e){}})();
+/* Light is the default; a saved choice of dark is applied before first paint */
+(function(){try{if(localStorage.getItem('vg-theme')==='dark')document.documentElement.className='dark';}catch(e){}})();
+/* the glass-break opener (src/lib/shatter.ts): cover the page now so it doesn't flash first */
+(function(){try{if(!sessionStorage.getItem('vg-shatter')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('shatter');}catch(e){}})();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
 <!-- ═══════════ NAV ═══════════ -->
 <nav id="nav">
   <div class="wrap nav-in">
@@ -60,57 +63,6 @@
 
 <!-- ═══════════ HERO ═══════════ -->
 <header id="hero">
-  <!-- Flashlight on the blueprint: a line drawing behind the hero, raised where the cursor
-       shines (src/lib/torch.ts). Still version without JS, on touch, with reduced motion and
-       on slow devices. Text never sits under it. -->
-  <div class="torch" aria-hidden="true">
-    <div class="torch-glow"></div>
-    <svg class="torch-art torch-base" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false">
-      <defs>
-        <marker id="ta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1L10 5L0 9" fill="none" stroke="currentColor"/></marker>
-        <g id="torch-lines">
-          <rect fill="none" stroke="currentColor" stroke-width="1.5" x="24" y="24" width="1392" height="752"/>
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M120 742v14M144 742v7M168 742v7M192 742v7M216 742v7M240 742v14M264 742v7M288 742v7M312 742v7M336 742v7M360 742v14M384 742v7M408 742v7M432 742v7M456 742v7M480 742v14M504 742v7M528 742v7M552 742v7M576 742v7M600 742v14M624 742v7M648 742v7M672 742v7M696 742v7M720 742v14M744 742v7M768 742v7M792 742v7M816 742v7M840 742v14M864 742v7M888 742v7M912 742v7M936 742v7M960 742v14M984 742v7M1008 742v7M1032 742v7M1056 742v7M1080 742v14M1104 742v7M1128 742v7M1152 742v7M1176 742v7M1200 742v14M1224 742v7M1248 742v7M1272 742v7M1296 742v7M1320 742v14M44 120h14M44 144h7M44 168h7M44 192h7M44 216h7M44 240h14M44 264h7M44 288h7M44 312h7M44 336h7M44 360h14M44 384h7M44 408h7M44 432h7M44 456h7M44 480h14M44 504h7M44 528h7M44 552h7M44 576h7M44 600h14M44 624h7M44 648h7M44 672h7M44 696h7M44 720h14"/>
-          <!-- overall dimension -->
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M120 96v-30M1320 96v-30M128 82H1312" marker-start="url(#ta)" marker-end="url(#ta)"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="13" text-anchor="middle" x="720" y="72">1200 / ONE QUARTER</text>
-          <!-- left height dimension -->
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M96 160h-30M96 640h-30M82 168V632" marker-start="url(#ta)" marker-end="url(#ta)"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="13" text-anchor="middle" transform="translate(74 400) rotate(-90)">480</text>
-          <!-- the flow: SPRINT, REVIEW, SHIP -->
-          <rect fill="none" stroke="currentColor" stroke-width="1" x="780" y="190" width="200" height="96"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="17" font-weight="500" text-anchor="middle" x="880" y="246">SPRINT</text>
-          <rect fill="none" stroke="currentColor" stroke-width="1" x="1010" y="350" width="200" height="96"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="17" font-weight="500" text-anchor="middle" x="1110" y="406">REVIEW</text>
-          <rect fill="none" stroke="currentColor" stroke-width="1" x="1160" y="510" width="200" height="96"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="17" font-weight="500" text-anchor="middle" x="1260" y="566">SHIP</text>
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M980 238H1110V346" marker-end="url(#ta)"/>
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M1210 398H1260V506" marker-end="url(#ta)"/>
-          <path fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6 2 6" d="M1010 420H900V242" marker-end="url(#ta)"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="13" text-anchor="middle" x="930" y="438">REWORK</text>
-          <!-- box dimension -->
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M780 300v26M980 300v26M788 316H972" marker-start="url(#ta)" marker-end="url(#ta)"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="13" text-anchor="middle" x="880" y="342">2 WEEKS</text>
-          <!-- centre marks -->
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M560 560h40M580 540v40"/>
-          <circle fill="none" stroke="currentColor" stroke-width="1" cx="580" cy="560" r="64"/>
-          <path fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6 2 6" d="M480 560H700M580 470V650"/>
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M644 560L760 470H880"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="13" text-anchor="middle" x="820" y="462">R64 / ON TIME</text>
-          <!-- construction lines -->
-          <path fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="10 6 2 6" d="M120 690H1320M680 120V690"/>
-          <!-- title block in the corner -->
-          <rect fill="none" stroke="currentColor" stroke-width="1" x="1040" y="640" width="376" height="136"/>
-          <path fill="none" stroke="currentColor" stroke-width="1" d="M1040 684H1416M1040 728H1416M1200 640V776"/>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="12" text-anchor="start" x="1056" y="668">PROJECT</text><text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="12" text-anchor="start" x="1216" y="668">SHIP ON TIME</text>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="12" text-anchor="start" x="1056" y="712">DRAWN</text><text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="12" text-anchor="start" x="1216" y="712">V. GAWADE</text>
-          <text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="12" text-anchor="start" x="1056" y="756">SHEET</text><text fill="currentColor" stroke="none" font-family="IBM Plex Mono, ui-monospace, monospace" letter-spacing="1" font-size="12" text-anchor="start" x="1216" y="756">A-00 / HERO</text>
-        </g>
-      </defs>
-      <use href="#torch-lines"/>
-    </svg>
-    <svg class="torch-art torch-lit" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" focusable="false"><use href="#torch-lines"/></svg>
-  </div>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
@@ -133,9 +85,8 @@
           <div><dt>Role</dt><dd>Working student / internship</dd></div>
           <div><dt>Hours</dt><dd>20 to 40 h per week</dd></div>
           <div><dt>Based</dt><dd>Ulm, open to relocate (Germany / Europe)</dd></div>
-          <div><dt>Languages</dt><dd>English C1 · German B1</dd></div>
           <div><dt>Available</dt><dd><!-- TODO(Ved): start month -->From January 2027</dd></div>
-          <div><dt>Now</dt><dd>M.Sc. Digital Innovation Management, HNU</dd></div>
+          <div><dt>Languages</dt><dd>English C1 · German B1</dd></div>
         </dl>
       </aside>
     </div>
@@ -149,10 +100,6 @@
       <div class="metric">
         <div class="metric-n"><span>+25</span><small>%</small></div>
         <div class="metric-l">Engagement and registrations from A/B tested posts at TUM</div>
-      </div>
-      <div class="metric">
-        <div class="metric-n"><span>6</span><small>hrs/week</small></div>
-        <div class="metric-l">Saved by an automated status update</div>
       </div>
       <div class="metric">
         <div class="metric-n"><span>6</span><small>AI products</small></div>
@@ -175,12 +122,10 @@
         <img class="work-img" src="assets/work/tum-businessgame.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
       </a>
       <div class="work-body">
-        <p class="work-org">TUM Business Game</p>
-        <h3 class="work-title">A competition website, rebuilt and measured</h3>
+        <p class="work-org">TUM Business Game · Website Marketing Manager</p>
+        <h3 class="work-title">Rebuilt the competition site and A/B tested what brings sign-ups</h3>
         <dl class="work-rows">
-          <div><dt>My role</dt><dd>Website Marketing Manager (voluntary)</dd></div>
           <div><dt>Problem</dt><dd>Visitors dropped off between their first visit and registration.</dd></div>
-          <div><dt>What I did</dt><dd>Moved the site from Squarespace to a custom build with a CMS, then A/B tested posts and calls to action.</dd></div>
           <div><dt>Result</dt><dd><b class="work-n">+25%</b> engagement and registrations. Board members can now publish on their own.</dd></div>
         </dl>
         <div class="tags"><span class="tag">Astro</span><span class="tag">UTM tracking</span><span class="tag">A/B testing</span></div>
@@ -199,12 +144,11 @@
           <svg viewBox="0 0 320 200" aria-hidden="true"><g class="vz-node"><rect x="14" y="34" width="104" height="28" rx="7"/><text class="vz-t" x="66" y="51.5">Regulation</text></g><g class="vz-node"><rect x="14" y="86" width="104" height="28" rx="7"/><text class="vz-t" x="66" y="103.5">Asset documents</text></g><g class="vz-node"><rect x="14" y="138" width="104" height="28" rx="7"/><text class="vz-t" x="66" y="155.5">Investor research</text></g><path class="vz-line" pathLength="1" d="M118 48C134 48 130 92 146 92"/><path class="vz-line" pathLength="1" d="M118 100H146"/><path class="vz-line" pathLength="1" d="M118 152C134 152 130 108 146 108"/><path class="vz-head" d="M141 88.5L146 92L141 95.5"/><path class="vz-head" d="M141 96.5L146 100L141 103.5"/><path class="vz-head" d="M141 104.5L146 108L141 111.5"/><g class="vz-node vz-ai"><rect x="146" y="78" width="78" height="44" rx="7"/><text class="vz-t" x="185" y="103.5">Claude API</text></g><path class="vz-line" pathLength="1" d="M224 100H250"/><path class="vz-head" d="M245 96.5L250 100L245 103.5"/><g class="vz-node"><rect x="250" y="82" width="58" height="36" rx="7"/><text class="vz-t" x="279" y="103.5">Notion</text></g></svg>
         </div>
         <div class="work-body">
-          <p class="work-org">on.chained</p>
-          <h3 class="work-title">AI operating system for a Web3 startup</h3>
+          <!-- TODO(Ved): confirm role and whether this was freelance -->
+          <p class="work-org">on.chained · Freelance AI automation</p>
+          <h3 class="work-title">3 Claude API pipelines that write straight into Notion</h3>
           <dl class="work-rows">
-            <div><dt>My role</dt><dd><!-- TODO(Ved): confirm role and whether this was freelance -->Freelance AI automation</dd></div>
             <div><dt>Problem</dt><dd>The team tracked regulation, asset documents and investor research by hand.</dd></div>
-            <div><dt>What I did</dt><dd>Built 3 AI pipelines on the Claude API that write results straight into Notion.</dd></div>
             <div><dt>Result</dt><dd><b class="work-n">5 days</b> from brief to live.<!-- TODO(Ved): what it replaced, e.g. hours saved --></dd></div>
           </dl>
           <div class="tags"><span class="tag">Claude API</span><span class="tag">Notion</span><span class="tag">Apps Script</span></div>
@@ -219,12 +163,11 @@
           <svg viewBox="0 0 320 200" aria-hidden="true"><g class="vz-node"><rect x="14" y="72" width="84" height="36" rx="7"/><text class="vz-t" x="56" y="93.5">Task status</text></g><path class="vz-line" pathLength="1" d="M98 90H118"/><path class="vz-head" d="M113 86.5L118 90L113 93.5"/><g class="vz-node vz-ai"><rect x="118" y="72" width="84" height="36" rx="7"/><text class="vz-t" x="160" y="93.5">Draft with GPT</text></g><path class="vz-line" pathLength="1" d="M202 90H222"/><path class="vz-head" d="M217 86.5L222 90L217 93.5"/><g class="vz-node"><rect x="222" y="72" width="84" height="36" rx="7"/><text class="vz-t" x="264" y="93.5">Post update</text></g><path class="vz-line" pathLength="1" d="M264 108C264 150 56 150 56 108"/><path class="vz-head" d="M52.5 113L56 108L59.5 113"/><text class="vz-t vz-note" x="160" y="160">on a schedule</text></svg>
         </div>
         <div class="work-body">
+          <!-- TODO(Ved): your role on this tool, and which team or company it ran in -->
           <p class="work-org">Internal ops tool</p>
-          <h3 class="work-title">The status update that writes itself</h3>
+          <h3 class="work-title">A GPT pipeline that drafts and posts the status update</h3>
           <dl class="work-rows">
-            <div><dt>My role</dt><dd><!-- TODO(Ved): your role on this tool, and which team or company it ran in -->Built and ran the automation</dd></div>
             <div><dt>Problem</dt><dd>The team spent 6+ hours a week writing status updates by hand.</dd></div>
-            <div><dt>What I did</dt><dd>A pipeline that pulls task status, drafts the update with GPT and posts it on a schedule.</dd></div>
             <div><dt>Result</dt><dd><b class="work-n">6 hrs/week</b> saved. Used across the company within 2 weeks.</dd></div>
           </dl>
           <div class="tags"><span class="tag">GPT API</span><span class="tag">Zapier</span><span class="tag">Notion</span></div>
@@ -239,12 +182,10 @@
           <svg viewBox="0 0 320 200" aria-hidden="true"><g class="vz-node vz-chip"><rect x="12" y="19" width="92" height="22" rx="6"/><text class="vz-t" x="58" y="33.5">CRM</text></g><path class="vz-line" pathLength="1" d="M104 30C128 30 126 100 150 100"/><g class="vz-node vz-chip"><rect x="12" y="47" width="92" height="22" rx="6"/><text class="vz-t" x="58" y="61.5">AI SDR</text></g><path class="vz-line" pathLength="1" d="M104 58C128 58 126 100 150 100"/><g class="vz-node vz-chip"><rect x="12" y="75" width="92" height="22" rx="6"/><text class="vz-t" x="58" y="89.5">Meeting Agents</text></g><path class="vz-line" pathLength="1" d="M104 86C128 86 126 100 150 100"/><g class="vz-node vz-chip"><rect x="12" y="103" width="92" height="22" rx="6"/><text class="vz-t" x="58" y="117.5">Chrome Plugin</text></g><path class="vz-line" pathLength="1" d="M104 114C128 114 126 100 150 100"/><g class="vz-node vz-chip"><rect x="12" y="131" width="92" height="22" rx="6"/><text class="vz-t" x="58" y="145.5">Billing</text></g><path class="vz-line" pathLength="1" d="M104 142C128 142 126 100 150 100"/><g class="vz-node vz-chip"><rect x="12" y="159" width="92" height="22" rx="6"/><text class="vz-t" x="58" y="173.5">Mobile App</text></g><path class="vz-line" pathLength="1" d="M104 170C128 170 126 100 150 100"/><path class="vz-head" d="M145 96.5L150 100L145 103.5"/><g class="vz-node vz-ai"><rect x="150" y="80" width="78" height="40" rx="7"/><text class="vz-t" x="189" y="103.5">Weekly report</text></g><path class="vz-line" pathLength="1" d="M228 100H250"/><path class="vz-head" d="M245 96.5L250 100L245 103.5"/><g class="vz-node"><rect x="250" y="80" width="62" height="40" rx="7"/><text class="vz-t" x="281" y="100"><tspan x="281" dy="-3">10+</tspan><tspan x="281" dy="13">stakeholders</tspan></text></g></svg>
         </div>
         <div class="work-body">
-          <p class="work-org">SuperAGI</p>
-          <h3 class="work-title">Six product teams, one plan</h3>
+          <p class="work-org">SuperAGI · Technical Program Manager</p>
+          <h3 class="work-title">One meeting rhythm and weekly report for 6 product teams</h3>
           <dl class="work-rows">
-            <div><dt>My role</dt><dd>Technical Program Manager</dd></div>
             <div><dt>Problem</dt><dd>6 products in parallel, and blockers got lost between engineering and product.</dd></div>
-            <div><dt>What I did</dt><dd>Set up a shared meeting rhythm, templates and one weekly report for 10+ stakeholders.</dd></div>
             <div><dt>Result</dt><dd><b class="work-n">+30%</b> task completion, 40+ action items tracked daily.</dd></div>
           </dl>
           <div class="tags"><span class="tag">Agile Scrum</span><span class="tag">Jira</span><span class="tag">Stakeholder reporting</span></div>
@@ -381,7 +322,6 @@
           <div class="road-label">
             <h3 class="job-role">Website Marketing Manager <span>· TUM Business Game</span></h3>
             <p class="road-meta">Voluntary · May 2026 – Present · Munich, remote</p>
-            <p class="road-impact">Rebuilt the site and lifted engagement and registrations by 25%.</p>
           </div>
           <div class="road-track" aria-hidden="true"><i class="road-bar"></i></div>
         </li>
@@ -396,7 +336,6 @@
           <div class="road-label">
             <h3 class="job-role">Technical Program Manager <span>· SuperAGI</span></h3>
             <p class="road-meta">Dec 2024 – Jun 2025 · Palo Alto, remote</p>
-            <p class="road-impact">Coordinated 6 parallel AI product teams; task completion up 30%.</p>
           </div>
           <div class="road-track" aria-hidden="true"><i class="road-bar"></i></div>
         </li>
@@ -404,8 +343,6 @@
           <div class="road-label">
             <h3 class="job-role">Junior Project Manager <span>· Greenox Tech</span></h3>
             <p class="road-meta">Aug – Nov 2024 · Mumbai</p>
-            <!-- TODO(Ved): one line. Placeholder taken from the CV bullet; confirm or replace. -->
-            <p class="road-impact">Ran weekly syncs across 3 teams and improved go-to-market timelines by 25%.</p>
           </div>
           <div class="road-track" aria-hidden="true"><i class="road-bar"></i></div>
         </li>
@@ -413,7 +350,6 @@
           <div class="road-label">
             <h3 class="job-role">Founding Member and Project Manager <span>· Maestro Music Institute</span></h3>
             <p class="road-meta">Oct 2020 – Sep 2026 · Mumbai, remote from Germany since 2025</p>
-            <p class="road-impact">Co-founded and grew it to 3 branches; ran operations, sales and teaching.</p>
           </div>
           <div class="road-track" aria-hidden="true"><i class="road-bar"></i></div>
         </li>
@@ -439,15 +375,10 @@
       <h2 class="sec-h2">About</h2>
       <p>
         In 2020, while starting my Electronics &amp; Computer Science degree in Mumbai, I co&#8209;founded
-        Maestro Music Institute with two others. I covered operations, technology, sales and teaching
-        as it grew to 3 branches. Along the way I realised I enjoy organising teams and fixing slow
-        processes more than building hardware. Now I'm doing an M.Sc. in Digital Innovation
-        Management in Neu&#8209;Ulm.
-      </p>
-      <p>
-        Next, I want to join a German tech team in technical program management, product operations
-        or AI operations, where my job is to get work across the line on time. Away from project
-        plans, I teach piano: I was one of the instructors at Maestro while helping to run it.
+        Maestro Music Institute with two others and helped it grow to 3 branches. I found I enjoy
+        organising teams and fixing slow processes more than building hardware. Now I'm doing an M.Sc.
+        in Digital Innovation Management in Neu&#8209;Ulm and looking for a role in technical program
+        management, product operations or AI operations in a German tech team.
       </p>
       <p class="bio-lead"><span class="bio-lead-k">Leadership</span> E-Cell Chairperson, SIES GST · Co-founder, Maestro Music Institute · Piano instructor</p>
     </div>
@@ -461,13 +392,15 @@
     <h2 class="sec-h2 rv">Research and projects</h2>
 
     <div class="rv">
+<!-- TODO(Ved): SAP Datasphere case study is hidden until it has a one-line result (and a link, only if a public one exists). Remove these comment markers to bring it back.
       <article class="edu" id="edu-sap">
         <div class="job-when">Case study<span class="job-where">SAP &amp; Dimplex</span></div>
         <div>
           <h3 class="edu-deg"><button type="button" class="term" aria-describedby="g-datasphere">SAP Datasphere</button><span hidden id="g-datasphere">SAP Datasphere is SAP's cloud service for bringing a company's data together in one place for reporting and analysis.</span> adoption in procurement</h3>
-          <!-- TODO(Ved): one-line result for the SAP Datasphere case study (and a link, only if a public one exists). Left out of the page until then. -->
+          
         </div>
       </article>
+      -->
 
       <article class="edu" id="edu-cra">
         <div class="job-when">University project<span class="job-where">Paltech, Germany</span></div>
@@ -521,7 +454,7 @@
 
     <footer>
       <span>© 2026 Ved Gawade</span>
-      <span>Working student or full-time internship · Open to relocating in Germany or Europe · <a href="#fun" id="fun-link">Just for fun</a></span>
+      <span>Working student or full-time internship · Open to relocating in Germany or Europe · <a href="#play">Just for fun</a></span>
     </footer>
   </div>
 </section>
@@ -529,125 +462,6 @@
 </main>
 
 
-
-<!-- ═══════════ JUST FOR FUN: the cartoon Ved walks in and offers the house game.
-     Only plays from the "Just for fun" link in the footer. ═══════════ -->
-<aside id="intro" aria-label="A short introduction from Ved" hidden>
-  <div class="intro-bubble">
-    <button class="intro-skip" id="intro-skip" type="button">Skip</button>
-    <p class="intro-say" id="intro-say" aria-hidden="true"></p>
-    <p class="sr-only" id="intro-live" aria-live="polite"></p>
-    <div class="intro-btns" id="intro-btns" hidden>
-      <button class="g-main" id="intro-work" type="button">See my work</button>
-      <button id="intro-play" type="button">Build a house</button>
-    </div>
-  </div>
-  <!-- the figure, copied in by src/lib/intro.ts -->
-  <template id="ved-figure">
-  <svg class="ved" viewBox="0 0 140 220" aria-hidden="true">
-    <ellipse class="ved-shadow" cx="70" cy="212" rx="36" ry="5"/>
-    <g class="ved-all">
-    <g class="ved-leg ved-leg-l">
-      <rect class="jeans" x="50" y="148" width="19" height="52" rx="7"/>
-      <path class="shoe" d="M42 197h24a6 6 0 0 1 6 6v1a5 5 0 0 1-5 5H41a6 6 0 0 1-6-6 6 6 0 0 1 7-6z"/>
-    </g>
-    <g class="ved-leg ved-leg-r">
-      <rect class="jeans" x="71" y="148" width="19" height="52" rx="7"/>
-      <path class="shoe" d="M74 197h24a6 6 0 0 1 7 6 6 6 0 0 1-6 6H73a5 5 0 0 1-5-5v-1a6 6 0 0 1 6-6z"/>
-    </g>
-    <g class="ved-arm ved-arm-l">
-      <rect class="skin" x="30" y="124" width="12" height="33" rx="6"/>
-      <circle class="skin" cx="36" cy="159" r="7"/>
-    </g>
-    <g class="ved-arm ved-arm-r">
-      <rect class="skin" x="98" y="124" width="12" height="33" rx="6"/>
-      <circle class="skin" cx="104" cy="159" r="7"/>
-    </g>
-    <path class="tee" d="M45 107c8-3 16-4 25-4s17 1 25 4l14 7c2 1 3 3 3 5l-1 13c0 2-2 3-4 3h-8l1 26c-10 4-20 5-30 5s-20-1-30-5l1-26h-8c-2 0-4-1-4-3l-1-13c0-2 1-4 3-5z"/>
-    <!-- Drawn from the CV photo: curly top, short faded sides, light beard, slim face -->
-    <rect class="skin-shade" x="62" y="88" width="16" height="20" rx="6"/>
-    <path class="collar" d="M60 105c3 6 7 8 10 8s7-2 10-8"/>
-    <g class="ved-head">
-      <ellipse class="skin" cx="42" cy="63" rx="5.5" ry="8.5"/>
-      <ellipse class="skin" cx="98" cy="63" rx="5.5" ry="8.5"/>
-      <path class="ear-line" d="M41.5 59c2-1 3.5 0 3.5 3s-1 5-2.5 6"/>
-      <path class="ear-line" d="M98.5 59c-2-1-3.5 0-3.5 3s1 5 2.5 6"/>
-      <path class="skin" d="M44 52c0-19 11-28 26-28s26 9 26 28v9c0 19-11 37-26 37S44 80 44 61z"/>
-      <path class="stubble" d="M48 74c3 13 11 21 22 22 11-1 19-9 22-22-4 10-12 16-22 17-10-1-18-7-22-17z"/>
-      <path class="fade" d="M44 57c-1-7-.5-13 2-18l5 1.5c-2 5-3 10-3 16.5z"/>
-      <path class="fade" d="M96 57c1-7 .5-13-2-18l-5 1.5c2 5 3 10 3 16.5z"/>
-      <!-- Curly top: drawn twice so dark mode outlines only the outer edge -->
-      <g class="hair-edge">
-        <path class="hair" d="M43 46c-2-12 2-22 12-26 8-3 22-3 30 0 10 4 14 14 12 26-5-6-13-8-21-8-10 0-20 1-27 4-3 1-5 2-6 4z"/>
-        <circle class="hair" cx="45" cy="32" r="6.5"/>
-        <circle class="hair" cx="49" cy="22" r="7"/>
-        <circle class="hair" cx="58" cy="16" r="7.5"/>
-        <circle class="hair" cx="69" cy="14" r="7.5"/>
-        <circle class="hair" cx="80" cy="15" r="7.5"/>
-        <circle class="hair" cx="89" cy="20" r="7"/>
-        <circle class="hair" cx="95" cy="29" r="6.5"/>
-        <circle class="hair" cx="97" cy="38" r="5"/>
-        <circle class="hair" cx="50" cy="40" r="5.5"/>
-        <circle class="hair" cx="58" cy="41" r="6"/>
-        <circle class="hair" cx="67" cy="42" r="5.5"/>
-        <circle class="hair" cx="76" cy="40" r="5"/>
-        <circle class="hair" cx="85" cy="38" r="5"/>
-        <circle class="hair" cx="92" cy="40" r="4"/>
-        <circle class="hair" cx="57" cy="46.5" r="3"/>
-      </g>
-      <g class="hair-fill">
-        <path class="hair" d="M43 46c-2-12 2-22 12-26 8-3 22-3 30 0 10 4 14 14 12 26-5-6-13-8-21-8-10 0-20 1-27 4-3 1-5 2-6 4z"/>
-        <circle class="hair" cx="45" cy="32" r="6.5"/>
-        <circle class="hair" cx="49" cy="22" r="7"/>
-        <circle class="hair" cx="58" cy="16" r="7.5"/>
-        <circle class="hair" cx="69" cy="14" r="7.5"/>
-        <circle class="hair" cx="80" cy="15" r="7.5"/>
-        <circle class="hair" cx="89" cy="20" r="7"/>
-        <circle class="hair" cx="95" cy="29" r="6.5"/>
-        <circle class="hair" cx="97" cy="38" r="5"/>
-        <circle class="hair" cx="50" cy="40" r="5.5"/>
-        <circle class="hair" cx="58" cy="41" r="6"/>
-        <circle class="hair" cx="67" cy="42" r="5.5"/>
-        <circle class="hair" cx="76" cy="40" r="5"/>
-        <circle class="hair" cx="85" cy="38" r="5"/>
-        <circle class="hair" cx="92" cy="40" r="4"/>
-        <circle class="hair" cx="57" cy="46.5" r="3"/>
-      </g>
-      <path class="hair-hi" d="M53 17c2-2.4 5-3 8-2"/>
-      <path class="hair-hi" d="M64 10.5c3-1.6 6-1.4 8.5.4"/>
-      <path class="hair-hi" d="M76 11c3-1 6-.4 8 1.6"/>
-      <path class="hair-hi" d="M44 28c1-2.6 3-3.8 5.6-3.8"/>
-      <path class="hair-hi" d="M55 38c2-2 5-2 7 0"/>
-      <path class="hair-hi" d="M71 38c2-1.5 4-1.5 6 0"/>
-      <path class="hair-hi" d="M88 16c2 .4 4 2 4.6 4"/>
-      <path class="brow" d="M50.5 52c4-1.8 9-2 13.5-.8"/>
-      <path class="brow" d="M76 51.2c4.5-1.2 9.5-1 13.5.8"/>
-      <g class="ved-eyes">
-        <ellipse class="eye" cx="57" cy="60" rx="3.7" ry="4.3"/>
-        <ellipse class="eye" cx="83" cy="60" rx="3.7" ry="4.3"/>
-        <circle class="eye-hi" cx="58.3" cy="58.5" r="1.2"/>
-        <circle class="eye-hi" cx="84.3" cy="58.5" r="1.2"/>
-      </g>
-      <path class="nose" d="M70.5 58c-.4 5-2.2 9-3.5 11.2 1.2 1.5 3.8 1.8 6.2.8"/>
-      <path class="stache" d="M63.5 76c2.6-1.3 4.8-1.5 6.5-.5 1.7-1 3.9-.8 6.5.5"/>
-      <path class="mouth-smile" d="M64.5 81.2c2 1.6 3.8 2.2 5.5 2.2s3.5-.6 5.5-2.2"/>
-      <g class="mouth-open">
-        <ellipse class="mouth" cx="70" cy="82.5" rx="5" ry="3.6"/>
-        <ellipse class="tongue" cx="70" cy="84.4" rx="2.8" ry="1.5"/>
-      </g>
-      <path class="beard" d="M64 88c2.5 2 9.5 2 12 0 .6 3.6-2 7.6-6 8-4-.4-6.6-4.4-6-8z"/>
-    </g>
-    </g>
-  </svg>
-  </template>
-  <ol hidden id="intro-script">
-    <li>Hi, I'm Ved! I study Digital Innovation Management in Neu&#8209;Ulm.</li>
-    <li>At SuperAGI, I managed delivery across 6 AI products.</li>
-    <li>I rebuilt the TUM Business Game website and test what brings in sign-ups.</li>
-    <li>Now I'm looking for a working student role or internship.</li>
-    <li data-final>See my work, or build a house with me?</li>
-  </ol>
-</aside>
 
 <!-- ═══════════ BLUEPRINT GAME ═══════════ -->
 <div id="bp" role="dialog" aria-modal="true" aria-labelledby="bp-h">

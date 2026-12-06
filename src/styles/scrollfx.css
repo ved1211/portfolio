@@ -15,8 +15,6 @@
 html.stack main > :is(header, section):not(:last-child) { position: sticky; top: var(--stick, 0px); }
 html.stack main > section {
   background-color: var(--paper);
-  background-image: var(--grid-img);
-  background-size: var(--grid-size);
   border-top: 1px solid var(--rule);
   border-radius: 28px 28px 0 0;
   box-shadow: 0 -28px 60px -40px rgba(0, 0, 0, .45);

@@ -3,8 +3,8 @@
    60-30-10: Prussian Ink drafting sheet (60), Drafting Bone linework and
    text (30), one Hi-Vis Yellow (10) for the things that matter: the primary
    button, result numbers, the active nav link, focus rings, the reading
-   progress bar and the hero torch. Nothing else gets yellow.
-   Dark is the default; light is "drafting paper". This file is the only
+   progress bar, and one of the 3D objects. Nothing else gets yellow.
+   Light ("drafting paper") is the default; dark is the blueprint. This file is the only
    place colour is defined: CSS, the charts and three.js all read from here.
 ═══════════════════════════════════════════════════════════ */
 
@@ -37,13 +37,11 @@
   --field-ink:  11,29,53;
   --field-sig:  255,199,44;
 
-  /* The blueprint grid behind the page: 24px minor, 120px major, static. */
-  --grid-img:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
-    linear-gradient(var(--rule-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule-soft) 1px, transparent 1px);
-  --grid-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  /* The 3D objects floating behind the page (src/three/scene.ts) */
+  --obj-1: #0B1D35;
+  --obj-2: #FFC72C;
+  --obj-3: #4F86C6;
+  --obj-4: #D8D2C4;
 
   /* Charts on the case study pages. Amber always means "waiting or ageing";
      flow states are blues and blue-greys so nothing green fights the palette. */
@@ -113,6 +111,11 @@ html.dark {
   --warn:         #EFB146;
   --warn-bg:      rgba(239,177,70,0.12);
 
+  --obj-1: #EDE8DC;
+  --obj-2: #FFC72C;
+  --obj-3: #4F86C6;
+  --obj-4: #2A4670;
+
   --sp-others:    #6B7C99;
   --sp-line-a:    #D99A2B;
   --sp-line-b:    #B07FC0;
@@ -129,8 +132,6 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
   background-color: var(--paper);
-  background-image: var(--grid-img);
-  background-size: var(--grid-size);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;

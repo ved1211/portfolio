@@ -11,6 +11,7 @@
   .hero-h1 .w > i { transform: none; }
   .eyebrow .bar { transform: scaleX(1); }
   html { scroll-behavior: auto; }
+  html.shatter body::after, #shatter { display: none; }
 }
 
 /* ── Responsive ───────────────────────────────────────── */
@@ -55,7 +56,7 @@
 }
 
 @media print {
-  #nav, #mob, .ctas, .tog, .torch { display: none !important; }
+  #nav, #mob, .ctas, .tog, #scene { display: none !important; }
   body { background: white; color: black; }
   .band { padding: 24px 0; }
   .rv { opacity: 1 !important; }

@@ -1,6 +1,52 @@
-/* Page chrome. The three.js lattice and the custom cursor came off in the
-   Blueprint redesign: the CSS grid on body is the background now, and the
-   hero torch is the only cursor effect. */
+/* Page chrome: the 3D objects behind everything (src/three/scene.ts), and
+   the glass-break opener (src/lib/shatter.ts). */
 
-/* everything above the page background */
+#scene {
+  position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+  z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity .8s ease;
+}
+#scene.on { opacity: 1; }
+@media (max-width: 760px) { #scene.on { opacity: .7; } }
+
+/* everything above the 3D background */
 #nav, #mob, main, footer { position: relative; z-index: 2; }
+
+/* ── Glass-break opener ───────────────────────────────── */
+/* Before the script builds the shards: a plain cover, which lifts by itself
+   after 2.5 s if the script never runs. */
+html.shatter body::after {
+  content: ''; position: fixed; inset: 0; z-index: 400; background: var(--paper);
+  animation: sh-failsafe 0s linear 2.5s forwards;
+}
+@keyframes sh-failsafe { to { visibility: hidden; } }
+
+#shatter { position: fixed; inset: 0; z-index: 400; pointer-events: auto; cursor: pointer; }
+.sh-shard {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--card) 70%, transparent), transparent 55%),
+    var(--paper);
+  will-change: transform, opacity;
+}
+.sh-name {
+  position: absolute; inset: 0; display: grid; place-items: center; margin: 0; z-index: 1;
+  font-family: var(--font-display); font-weight: 700; font-stretch: 125%;
+  font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -0.02em; color: var(--ink);
+  pointer-events: none; transition: opacity .18s ease;
+}
+.sh-cracks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.sh-cracks path {
+  fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+}
+#shatter.crack .sh-cracks path { stroke-dashoffset: 0; }
+#shatter.fall .sh-name, #shatter.fall .sh-cracks path { opacity: 0; }
+#shatter.fall .sh-shard {
+  transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.92);
+  opacity: 0;
+  transition: transform .9s cubic-bezier(.55,0,.75,.4) var(--delay), opacity .7s ease-in calc(var(--delay) + .2s);
+}
+#shatter.fall { pointer-events: none; }
+#shatter.gone { opacity: 0; transition: opacity .18s ease; }
