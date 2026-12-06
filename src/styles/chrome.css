@@ -1,49 +1,6 @@
-/* ── Flow field background ────────────────────────────── */
-#field {
-  position: fixed;
-  inset: 0;
-  /* canvas is a replaced element: inset alone will not stretch it */
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 1.6s ease .3s;
-}
-/* Hold the lattice back from the reading column: it is depth, not decoration. */
-body.loaded #field { opacity: .6; }
-#field {
-  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 34% 46%, transparent 0%, rgba(0,0,0,.55) 46%, #000 78%);
-          mask-image: radial-gradient(ellipse 62% 58% at 34% 46%, transparent 0%, rgba(0,0,0,.55) 46%, #000 78%);
-}
+/* Page chrome. The three.js lattice and the custom cursor came off in the
+   Blueprint redesign: the CSS grid on body is the background now, and the
+   hero torch is the only cursor effect. */
 
-/* everything above the field */
-#nav, #mob, main, footer, #cur, #cur-dot { position: relative; z-index: 2; }
-
-/* ── Cursor ───────────────────────────────────────────── */
-#cur, #cur-dot {
-  position: fixed;
-  top: 0; left: 0;
-  z-index: 250;
-  pointer-events: none;
-  border-radius: 50%;
-  opacity: 0;
-  transition: opacity .3s ease, width .25s ease, height .25s ease, background .25s ease, border-color .25s ease;
-}
-#cur {
-  width: 30px; height: 30px;
-  border: 1px solid var(--signal);
-  margin: -15px 0 0 -15px;
-}
-#cur-dot {
-  width: 4px; height: 4px;
-  background: var(--signal);
-  margin: -2px 0 0 -2px;
-}
-body.has-cursor #cur, body.has-cursor #cur-dot { opacity: .85; }
-body.cur-hot #cur {
-  width: 54px; height: 54px;
-  margin: -27px 0 0 -27px;
-  background: var(--signal-bg);
-}
+/* everything above the page background */
+#nav, #mob, main, footer { position: relative; z-index: 2; }

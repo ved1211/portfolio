@@ -11,13 +11,13 @@
   .hero-h1 .w > i { transform: none; }
   .eyebrow .bar { transform: scaleX(1); }
   html { scroll-behavior: auto; }
-  #field { display: none; }
 }
 
 /* ── Responsive ───────────────────────────────────────── */
 
 @media (max-width: 900px) {
-  .hero-grid { gap: 36px; grid-template-columns: minmax(0, 1fr) 200px; }
+  .hero-grid { gap: 36px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .title-block { max-width: 520px; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .metric { border-bottom: 1px solid var(--rule-soft); }
   .metric:nth-child(2n) { border-right: none; }
@@ -54,11 +54,9 @@
   .metric:last-child { border-bottom: none; }
 }
 
-@media (hover: none) { #cur, #cur-dot { display: none; } }
-
 @media print {
-  #nav, #mob, #field, .ctas, .tog, #cur, #cur-dot { display: none !important; }
-  body { background: #fff; color: #000; }
+  #nav, #mob, .ctas, .tog, .torch { display: none !important; }
+  body { background: white; color: black; }
   .band { padding: 24px 0; }
   .rv { opacity: 1 !important; }
 }

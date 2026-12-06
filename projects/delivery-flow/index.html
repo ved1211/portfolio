@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,21 +10,17 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Where the work waits | Ved Gawade">
 <meta property="og:description" content="Kanban flow metrics on simulated data: where work waits, what WIP limits changed, and when the next 30 items will be done.">
-<meta name="theme-color" content="#F4F5F2">
+<meta name="theme-color" content="#0B1D35">
 <script>
-/* set theme before first paint so dark users never see a white flash */
-(function(){try{var t=localStorage.getItem('vg-theme');
-var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-if(d)document.documentElement.className='dark';}catch(e){}})();
+/* Blueprint (dark) is the default; only a saved choice of light changes it, before first paint */
+(function(){try{if(localStorage.getItem('vg-theme')==='light')document.documentElement.className='';}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..700&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
 <script id="echarts-js" src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js" integrity="sha512-XSmbX3mhrD2ix5fXPTRQb2FwK22sRMVQTpBP2ac8hX7Dh/605hA2QDegVWiAvZPiXIxOV0CbkmUjGionDpbCmw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 </head>
 <body class="pj">
-<div id="cur" aria-hidden="true"></div>
-<div id="cur-dot" aria-hidden="true"></div>
 
 <nav id="nav">
   <div class="wrap nav-in">

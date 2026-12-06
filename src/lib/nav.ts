@@ -1,6 +1,26 @@
 import { $ } from './env';
 
+/** Marks the nav link of the section in the middle of the screen. */
+function initActive() {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]'));
+  const byId = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+  const targets = Array.from(byId.keys()).map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (!targets.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => {
+        const on = a === byId.get(e.target.id);
+        a.classList.toggle('active', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  targets.forEach((t) => io.observe(t));
+}
+
 export function initNav() {
+  initActive();
   const ham = $('ham');
   const mob = $('mob');
   if (!ham || !mob) return;

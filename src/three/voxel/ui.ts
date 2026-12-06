@@ -1,5 +1,5 @@
 import { $ } from '../../lib/env';
-import { createVoxelGame, VoxelGame } from './game';
+import type { VoxelGame } from './game';
 import { Material, PALETTE } from './blueprint';
 
 export function initVoxelUI() {
@@ -13,6 +13,7 @@ export function initVoxelUI() {
   if (!shell || !canvas || !hotbar) return { open: () => {}, isOpen: () => false };
 
   let game: VoxelGame | null = null;
+  let loading: Promise<VoxelGame> | null = null;
   let lastFocus: Element | null = null;
 
   // hotbar
@@ -38,9 +39,15 @@ export function initVoxelUI() {
     if (b?.dataset.mat) select(b.dataset.mat as Material);
   });
 
-  function ensure() {
-    if (game) return game;
-    game = createVoxelGame(canvas!);
+  // three.js (about 120 kB gzipped) is fetched the first time the game opens.
+  function ensure(): Promise<VoxelGame> {
+    if (game) return Promise.resolve(game);
+    loading ??= import('./game').then(({ createVoxelGame }) => setup(createVoxelGame(canvas!)));
+    return loading;
+  }
+
+  function setup(g: VoxelGame) {
+    game = g;
     if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__voxel = game;
     game.onMessage((text, bad) => {
       if (!msg) return;
@@ -56,15 +63,24 @@ export function initVoxelUI() {
     return game;
   }
 
-  function open() {
+  async function open() {
     lastFocus = document.activeElement;
     shell!.classList.add('on');
     document.body.style.overflow = 'hidden';
-    const g = ensure();
+    (shell!.querySelector('.bp-slot') as HTMLElement | null)?.focus();
+    let g: VoxelGame;
+    try {
+      if (!game && msg) msg.textContent = 'Loading the drawing board.';
+      g = await ensure();
+    } catch {
+      loading = null;
+      if (msg) { msg.textContent = 'The game could not load. Check the connection and try again.'; msg.classList.add('bad'); }
+      return;
+    }
+    if (!shell!.classList.contains('on')) return; // closed while loading
     g.mount();
     g.reset();
     select('stone');
-    (shell!.querySelector('.bp-slot') as HTMLElement | null)?.focus();
   }
 
   function close() {

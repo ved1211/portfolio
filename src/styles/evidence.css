@@ -12,7 +12,7 @@
   text-underline-offset: 3px;
   transition: color .2s ease, text-decoration-color .2s ease;
 }
-.term:hover, .term.tip-on { color: var(--ink); text-decoration-color: var(--signal); }
+.term:hover, .term.tip-on { color: var(--ink); text-decoration-color: var(--ink-2); }
 .term:focus-visible, .skill.ev:focus-visible {
   outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 3px;
 }
@@ -32,7 +32,7 @@
 #tip.on { opacity: 1; visibility: visible; transition: opacity .16s ease; }
 #tip .tip-h {
   display: block; margin-top: 7px;
-  font-family: var(--font-sans); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--font-label); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
   color: color-mix(in srgb, var(--paper) 68%, transparent);
 }
 #tip .tip-h:empty { display: none; }
@@ -41,15 +41,15 @@
 .job, .edu { scroll-margin-top: 88px; }
 .job-pts li.flash, .edu.flash {
   opacity: 1;
-  background: var(--signal-bg);
-  box-shadow: 0 0 0 8px var(--signal-bg);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 8px var(--paper-2);
   border-radius: 4px;
 }
 .job-pts li.flash { color: var(--ink); }
-.an-card.flash { opacity: 1; background: var(--signal-bg); border-color: var(--signal); }
+.an-card.flash { opacity: 1; background: var(--paper-2); border-color: var(--ink-3); }
 .job-pts li.flash::before { background: var(--signal); width: 12px; }
 [tabindex="-1"]:focus { outline: none; }
 
 @media (max-width: 760px) {
-  .job-pts li.flash, .edu.flash { box-shadow: 0 0 0 6px var(--signal-bg); }
+  .job-pts li.flash, .edu.flash { box-shadow: 0 0 0 6px var(--paper-2); }
 }

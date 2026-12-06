@@ -218,7 +218,7 @@ measures. The weights are relative: 40/30/20/10 gives the same score as 4/3/2/1.
 
 *View > Themes > Browse for themes* and pick `powerbi/theme.json`. It sets the portfolio's colours:
 stone page background, white cards, emerald as the first data colour, and soft red, amber and green
-tints for conditional formatting. The portfolio uses Bodoni Moda and Inter Tight, but a Power BI
+tints for conditional formatting. The portfolio uses Archivo and Inter Tight, but a Power BI
 report only shows fonts installed on the viewer's computer, so the theme uses Segoe UI.
 
 ## 9. The four pages

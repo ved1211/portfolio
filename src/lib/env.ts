@@ -22,7 +22,7 @@ export function readRGB(name: string, fallback: [number, number, number]): [numb
 }
 
 /** Read a CSS custom property as a colour string usable by three.js. */
-export function cssColor(name: string, fallback: string): string {
+export function cssColor(name: string, fallback = 'gray'): string {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return v || fallback;
 }

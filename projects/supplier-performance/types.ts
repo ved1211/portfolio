@@ -35,7 +35,7 @@ export const signedPct = (x: number, d = 1) => `${x >= 0 ? '+' : ''}${(x * 100).
 export const eurM = (x: number) => `€${(x / 1e6).toFixed(1)}M`;
 export const intFmt = (x: number) => Math.round(x).toLocaleString('en-GB');
 
-/** A colour token defined on the page body (page.css) rather than on :root. */
+/** A colour token from src/styles/tokens.css, read where the page renders. */
 export const pageColor = (name: string) => getComputedStyle(document.body).getPropertyValue(name).trim();
 
 /** Mix two #rrggbb colours; t = 0 gives a, t = 1 gives b. */
@@ -49,5 +49,6 @@ export function mix(a: string, b: string, t: number): string {
 export function textOn(hex: string): string {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
     .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? '#151815' : '#ffffff';
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return getComputedStyle(document.documentElement).getPropertyValue(lum > 0.3 ? '--on-signal' : '--on-deep').trim();
 }

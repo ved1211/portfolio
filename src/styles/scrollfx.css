@@ -14,18 +14,20 @@
 /* 1 ── Stacked sections */
 html.stack main > :is(header, section):not(:last-child) { position: sticky; top: var(--stick, 0px); }
 html.stack main > section {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--grid-img);
+  background-size: var(--grid-size);
   border-top: 1px solid var(--rule);
   border-radius: 28px 28px 0 0;
   box-shadow: 0 -28px 60px -40px rgba(0, 0, 0, .45);
 }
 html.stack main > :is(header, section)::after {
   content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none;
-  border-radius: inherit; background: #000;
-  opacity: calc(var(--cover, 0) * .5);
+  border-radius: inherit; background: var(--scrim);
+  opacity: calc(var(--cover, 0) * .12);
 }
 html.stack main > .covered {
-  transform: scale(calc(1 - var(--cover, 0) * .06));
+  transform: scale(calc(1 - var(--cover, 0) * .02));
   transform-origin: 50% calc(100% - 50vh);
 }
 /* stack.ts switches holding off for one synchronous measure, before any paint */
@@ -46,7 +48,7 @@ html.stack.stack-measure main > :is(header, section) { position: relative; top: 
     /* reading progress, a thin line under the nav */
     #nav::after {
       content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-      background: var(--signal); transform-origin: 0 50%;
+      background: var(--signal-fill); transform-origin: 0 50%;
       animation: fx-grow linear both; animation-timeline: scroll(root);
     }
 

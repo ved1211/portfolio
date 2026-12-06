@@ -1,75 +1,126 @@
 /* ═══════════════════════════════════════════════════════════
-   VED GAWADE / 2026
-   Stone paper · near-black ink · one emerald accent, with a faint
-   dotted lattice behind the page.
+   VED GAWADE / 2026 · "Blueprint"
+   60-30-10: Prussian Ink drafting sheet (60), Drafting Bone linework and
+   text (30), one Hi-Vis Yellow (10) for the things that matter: the primary
+   button, result numbers, the active nav link, focus rings, the reading
+   progress bar and the hero torch. Nothing else gets yellow.
+   Dark is the default; light is "drafting paper". This file is the only
+   place colour is defined: CSS, the charts and three.js all read from here.
 ═══════════════════════════════════════════════════════════ */
 
 :root {
-  /* Type: a high-contrast serif for names and headings, a tight sans for
-     everything else (labels included), and a plain monospace only for code. */
-  --font-display: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
+  /* Type: a wide grotesk for headings, a tight sans for text, and a mono
+     for small drawing-annotation labels only. */
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-label: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-code: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --paper:      #F4F5F2;
-  --paper-2:    #E7EAE4;
-  --card:       #FDFEFC;
-  --ink:        #151815;
-  --ink-2:      #414640;
-  --ink-3:      #717A70;
-  --ink-4:      #A0A79E;
-  --rule:       rgba(21,24,21,0.13);
-  --rule-soft:  rgba(21,24,21,0.07);
-  --signal:     #0F7A52;
-  --signal-bg:  rgba(15,122,82,0.09);
-  --shadow:     0 1px 2px rgba(21,24,21,.05), 0 14px 40px -22px rgba(21,24,21,.32);
-  --field-ink:  21,24,21;
-  --field-sig:  15,122,82;
+  /* Light: drafting paper */
+  --paper:      #EDE8DC;  /* Drafting Bone */
+  --paper-2:    #E3DDCE;
+  --card:       #F6F3EC;
+  --ink:        #0B1D35;  /* Prussian Ink */
+  --ink-2:      #2A3B55;
+  --ink-3:      #4A5A72;
+  --ink-4:      #8592A6;
+  --rule:       rgba(11,29,53,0.14);
+  --rule-soft:  rgba(11,29,53,0.07);
+  --signal:     #8A5A00;  /* darker amber for TEXT and links on bone (4.9:1) */
+  --signal-bg:  rgba(255,199,44,0.22);
+  --signal-fill: #FFC72C; /* Hi-Vis Yellow, for fills only, always with --on-signal text */
+  --on-signal:  #0B1D35;
+  --on-deep:    #FFFFFF;  /* text on a dark chart fill */
+  --scrim:      #0B1D35;  /* what a covered section dims towards */
+  --glass-hi:   rgba(255,255,255,0.65); /* top-edge highlight on the glass nav */
+  --shadow:     0 1px 2px rgba(11,29,53,.06), 0 14px 40px -22px rgba(11,29,53,.34);
+  --field-ink:  11,29,53;
+  --field-sig:  255,199,44;
 
-  /* Charts on the case study pages. Steps were checked with a colour-blind
-     simulation in both themes; amber always means "waiting or ageing". */
-  --viz-ready:    #A0A79E;
-  --viz-progress: #006944;
-  --viz-review:   #ED9E2F;
-  --viz-qa:       #309C6E;
-  --viz-done:     #BCE2CD;
-  --viz-before:   #8D958C;
-  --viz-after:    #107A52;
+  /* The blueprint grid behind the page: 24px minor, 120px major, static. */
+  --grid-img:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+    linear-gradient(var(--rule-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule-soft) 1px, transparent 1px);
+  --grid-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+
+  /* Charts on the case study pages. Amber always means "waiting or ageing";
+     flow states are blues and blue-greys so nothing green fights the palette. */
+  --viz-ready:    #8592A6;
+  --viz-progress: #1F4E8C;
+  --viz-review:   #C27A00;
+  --viz-qa:       #4F86C6;
+  --viz-done:     #C6D3E4;
+  --viz-before:   #8592A6;
+  --viz-after:    #1F4E8C;
   --viz-age-1:    #E9A53E;
   --viz-age-2:    #D58207;
   --viz-age-3:    #B66100;
-  --warn:         #995600;
-  --warn-bg:      rgba(233,165,62,0.14);
+  --viz-on-age-1: #1B1406;
+  --viz-on-age-2: #1B1406;
+  --viz-on-age-3: #FFFFFF;
+  --warn:         #8A5A00;
+  --warn-bg:      rgba(233,165,62,0.16);
+
+  /* Supplier case study: three lines (grey is "everyone else"), a one-hue
+     heatmap and the scorecard's three tints. */
+  --sp-others:    #7A879B;
+  --sp-line-a:    #B86E00;
+  --sp-line-b:    #814A8D;
+  --sp-heat-lo:   #DCE4EE;
+  --sp-heat-hi:   #1F4E8C;
+  --sp-score-lo:  #F1D3CB;
+  --sp-score-mid: #F6E7C9;
+  --sp-score-hi:  #D3DFEE;
 }
 
 html.dark {
-  --paper:      #0A0D0B;
-  --paper-2:    #111512;
-  --card:       #131815;
-  --ink:        #E9EEE9;
-  --ink-2:      #AFB9B0;
-  --ink-3:      #7E887F;
-  --ink-4:      #556058;
-  --rule:       rgba(233,238,233,0.15);
-  --rule-soft:  rgba(233,238,233,0.075);
-  --signal:     #34D399;
-  --signal-bg:  rgba(52,211,153,0.11);
+  /* Dark: the blueprint, and the default first impression */
+  --paper:      #0B1D35;  /* Prussian Ink, 60% */
+  --paper-2:    #0F2442;
+  --card:       #12284A;
+  --ink:        #EDE8DC;  /* Drafting Bone, 30% */
+  --ink-2:      #C9CFDA;
+  --ink-3:      #9AA8BD;
+  --ink-4:      #5F7090;
+  --rule:       rgba(237,232,220,0.14);
+  --rule-soft:  rgba(237,232,220,0.07);
+  --signal:     #FFC72C;  /* Hi-Vis Yellow, 10% */
+  --signal-bg:  rgba(255,199,44,0.12);
+  --signal-fill: #FFC72C;
+  --on-signal:  #0B1D35;
+  --on-deep:    #FFFFFF;
+  --scrim:      #030A14;
+  --glass-hi:   rgba(237,232,220,0.10);
   --shadow:     0 1px 2px rgba(0,0,0,.3), 0 14px 40px -22px rgba(0,0,0,.8);
-  --field-ink:  233,238,233;
-  --field-sig:  52,211,153;
+  --field-ink:  237,232,220;
+  --field-sig:  255,199,44;
 
-  --viz-ready:    #6C746D;
-  --viz-progress: #22AC77;
-  --viz-review:   #BB7400;
-  --viz-qa:       #05764E;
-  --viz-done:     #16412E;
-  --viz-before:   #5F6560;
-  --viz-after:    #22AC77;
+  --viz-ready:    #5F7090;
+  --viz-progress: #6FA8E8;
+  --viz-review:   #D99A2B;
+  --viz-qa:       #3E6FA8;
+  --viz-done:     #2A4670;
+  --viz-before:   #5F7090;
+  --viz-after:    #6FA8E8;
   --viz-age-1:    #8A5600;
   --viz-age-2:    #BE7700;
   --viz-age-3:    #EBA42C;
+  --viz-on-age-1: #FFFFFF;
+  --viz-on-age-2: #FFFFFF;
+  --viz-on-age-3: #1B1406;
   --warn:         #EFB146;
   --warn-bg:      rgba(239,177,70,0.12);
+
+  --sp-others:    #6B7C99;
+  --sp-line-a:    #D99A2B;
+  --sp-line-b:    #B07FC0;
+  --sp-heat-lo:   #16304F;
+  --sp-heat-hi:   #7FB2EA;
+  --sp-score-lo:  #3B2622;
+  --sp-score-mid: #3A3221;
+  --sp-score-hi:  #1E3557;
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -77,17 +128,19 @@ html.dark {
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: var(--grid-img);
+  background-size: var(--grid-size);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  font-optical-sizing: none; /* big Bodoni otherwise thins its hairlines until "+" and "/" nearly vanish */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background .4s ease, color .4s ease;
   overflow-x: hidden;
 }
 
-::selection { background: var(--signal); color: #FFF; }
+::selection { background: var(--signal-fill); color: var(--on-signal); }
 a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }

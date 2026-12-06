@@ -11,8 +11,8 @@ function paint() {
   document.documentElement.classList.toggle('dark', dark);
   const icon = $('togIcon');
   if (icon) icon.textContent = dark ? '☀' : '☾';
-  document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', dark ? '#131210' : '#F4F1EA');
+  const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+  if (paper) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', paper);
   listeners.forEach((fn) => fn(dark));
 }
 

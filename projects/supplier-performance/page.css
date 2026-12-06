@@ -2,30 +2,7 @@
    Page-only additions on top of src/styles/project.css. Scoped under
    body.sp so nothing leaks into the other pages that share the bundle. */
 
-body.sp {
-  /* The delivery chart's three lines, checked all-pairs with a colour-blind
-     simulation in both themes. Grey is "everyone else" on purpose. */
-  --sp-others: #717A70;
-  --sp-line-a: #CD7D00;
-  --sp-line-b: #814A8D;
-  /* Heatmap: one hue, light to dark. */
-  --sp-heat-lo: #E3F0E8;
-  --sp-heat-hi: #137C54;
-  /* Scorecard tints, the same three stops as the Power BI theme. */
-  --sp-score-lo: #F1D3CB;
-  --sp-score-mid: #F6E7C9;
-  --sp-score-hi: #CFE8DA;
-}
-html.dark body.sp {
-  --sp-others: #5F6560;
-  --sp-line-a: #C97F14;
-  --sp-line-b: #9961A6;
-  --sp-heat-lo: #17231C;
-  --sp-heat-hi: #32AA78;
-  --sp-score-lo: #3B2622;
-  --sp-score-mid: #3A3221;
-  --sp-score-hi: #1E3A2C;
-}
+/* Colours (--sp-*) live in src/styles/tokens.css with the other tokens. */
 
 /* ── Star schema diagram ─────────────────────────────────── */
 .sp-star {

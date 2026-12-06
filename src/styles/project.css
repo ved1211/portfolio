@@ -19,7 +19,7 @@ body.pj main { position: relative; z-index: 2; }
 .pj-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); max-width: 900px; }
 .pj-facts > div { padding: 16px 20px 16px 0; border-right: 1px solid var(--rule-soft); }
 .pj-facts > div:last-child { border-right: none; }
-.pj-facts dt { font-family: var(--font-sans); font-size: .6rem; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 5px; }
+.pj-facts dt { font-family: var(--font-label); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 5px; }
 .pj-facts dd { font-size: .88rem; color: var(--ink); line-height: 1.45; }
 .pj-facts a { color: var(--signal); border-bottom: 1px solid transparent; }
 .pj-facts a:hover { border-bottom-color: var(--signal); }
@@ -43,7 +43,7 @@ body.pj main { position: relative; z-index: 2; }
 }
 .pj-fig-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 12px; }
 .pj-fig-t { font-size: .98rem; font-weight: 600; color: var(--ink); }
-.pj-fig-c { font-family: var(--font-sans); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-4); }
+.pj-fig-c { font-family: var(--font-label); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
 .pj-chart { width: 100%; height: 340px; }
 .pj-chart.short { height: 220px; }
 .pj-take {
@@ -86,7 +86,7 @@ body.pj main { position: relative; z-index: 2; }
   padding: 8px 16px; border-radius: 100px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
   min-width: 84px; transition: background .2s ease, border-color .2s ease;
 }
-.kb-play:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+.kb-play:hover { background: var(--signal-fill); border-color: var(--signal-fill); color: var(--on-signal); }
 .kb-play:focus-visible, .kb-range:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .kb-date { font-size: .9rem; font-weight: 600; color: var(--ink); }
 .kb-date span { font-weight: 400; color: var(--ink-3); }
@@ -125,11 +125,9 @@ body.pj main { position: relative; z-index: 2; }
   background: var(--card); color: var(--ink-2); border: 1px solid var(--rule-soft);
   overflow: hidden; white-space: nowrap; text-overflow: clip;
 }
-.kc.a1 { background: var(--viz-age-1); border-color: transparent; color: #1b1406; }
-.kc.a2 { background: var(--viz-age-2); border-color: transparent; color: #1b1406; }
-.kc.a3 { background: var(--viz-age-3); border-color: transparent; color: #fff; }
-html.dark .kc.a1, html.dark .kc.a2 { color: #fff; }
-html.dark .kc.a3 { color: #1b1406; }
+.kc.a1 { background: var(--viz-age-1); border-color: transparent; color: var(--viz-on-age-1); }
+.kc.a2 { background: var(--viz-age-2); border-color: transparent; color: var(--viz-on-age-2); }
+.kc.a3 { background: var(--viz-age-3); border-color: transparent; color: var(--viz-on-age-3); }
 .kc.done { background: var(--viz-done); border-color: transparent; color: var(--ink-2); }
 .kc.dot { flex: 0 0 9px; height: 9px; padding: 0; border-radius: 2px; font-size: 0; background: var(--rule); border: none; }
 /* urgent bug: an ink corner; blocked: diagonal stripes. Both are in the legend. */
@@ -155,7 +153,7 @@ html.dark .kc.a3 { color: #1b1406; }
   font: inherit; font-size: .85rem; font-weight: 500; cursor: pointer; padding: 10px 20px; border-radius: 100px;
   border: 1px solid var(--ink); background: var(--ink); color: var(--paper); transition: background .2s ease, border-color .2s ease;
 }
-.fc-run:hover { background: var(--signal); border-color: var(--signal); color: #fff; }
+.fc-run:hover { background: var(--signal-fill); border-color: var(--signal-fill); color: var(--on-signal); }
 .fc-run:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .fc-err { font-size: .8rem; color: var(--warn); min-height: 1.2em; }
 .fc-why { margin-top: 16px; }
@@ -169,7 +167,7 @@ html.dark .kc.a3 { color: #1b1406; }
   font-family: var(--font-sans); font-size: .7rem; color: var(--signal); letter-spacing: .08em;
 }
 .pj-list li strong { color: var(--ink); font-weight: 600; }
-.pj-sub { font-family: var(--font-sans); font-size: .66rem; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft); }
+.pj-sub { font-family: var(--font-label); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-soft); }
 
 .pj-steps { list-style: none; display: grid; gap: 1px; background: var(--rule-soft); border: 1px solid var(--rule-soft); border-radius: 10px; overflow: hidden; margin-top: 24px; }
 .pj-steps li { background: var(--card); padding: 14px 18px; display: grid; grid-template-columns: 200px 1fr; gap: 6px 20px; font-size: .9rem; color: var(--ink-2); line-height: 1.55; }
