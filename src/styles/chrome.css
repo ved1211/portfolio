@@ -1,5 +1,5 @@
 /* Page chrome: the 3D objects behind everything (src/three/scene.ts), and
-   the glass-break opener (src/lib/shatter.ts). */
+   the opening reveal (src/lib/opener.ts). */
 
 #scene {
   position: fixed; inset: 0; width: 100%; height: 100%; display: block;
@@ -12,41 +12,50 @@
 /* everything above the 3D background */
 #nav, #mob, main, footer { position: relative; z-index: 2; }
 
-/* ── Glass-break opener ───────────────────────────────── */
-/* Before the script builds the shards: a plain cover, which lifts by itself
+/* ── Opening reveal ───────────────────────────────────── */
+/* Before the script builds the strips: a plain cover, which lifts by itself
    after 2.5 s if the script never runs. */
-html.shatter body::after {
-  content: ''; position: fixed; inset: 0; z-index: 400; background: var(--paper);
-  animation: sh-failsafe 0s linear 2.5s forwards;
+html.opener body::after {
+  content: ''; position: fixed; inset: 0; z-index: 400; background: var(--ink);
+  animation: op-failsafe 0s linear 2.5s forwards;
 }
-@keyframes sh-failsafe { to { visibility: hidden; } }
+@keyframes op-failsafe { to { visibility: hidden; } }
 
-#shatter { position: fixed; inset: 0; z-index: 400; pointer-events: auto; cursor: pointer; }
-.sh-shard {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--card) 70%, transparent), transparent 55%),
-    var(--paper);
-  will-change: transform, opacity;
+#opener { position: fixed; inset: 0; z-index: 400; display: flex; cursor: pointer; background: var(--ink); }
+#opener.out { background: transparent; } /* solid while it holds, so no seams show */
+.op-strip {
+  flex: 1 1 0; height: 100%; background: var(--ink);
+  margin-right: -1px; /* no hairline gaps between strips */
+  will-change: transform;
 }
-.sh-name {
-  position: absolute; inset: 0; display: grid; place-items: center; margin: 0; z-index: 1;
-  font-family: var(--font-display); font-weight: 700; font-stretch: 125%;
-  font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -0.02em; color: var(--ink);
-  pointer-events: none; transition: opacity .18s ease;
+.op-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; padding: 0 22px;
+  color: var(--paper); text-align: center; pointer-events: none;
 }
-.sh-cracks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-.sh-cracks path {
-  fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round;
-  stroke-dasharray: 1; stroke-dashoffset: 1;
-  transition: stroke-dashoffset .32s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+.op-kicker {
+  margin: 0; font-family: var(--font-label); font-size: .75rem; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 70%, transparent);
 }
-#shatter.crack .sh-cracks path { stroke-dashoffset: 0; }
-#shatter.fall .sh-name, #shatter.fall .sh-cracks path { opacity: 0; }
-#shatter.fall .sh-shard {
-  transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.92);
-  opacity: 0;
-  transition: transform .9s cubic-bezier(.55,0,.75,.4) var(--delay), opacity .7s ease-in calc(var(--delay) + .2s);
+.op-name {
+  margin: 0; font-family: var(--font-display); font-weight: 700; font-stretch: 125%;
+  font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: 1; letter-spacing: -0.02em;
 }
-#shatter.fall { pointer-events: none; }
-#shatter.gone { opacity: 0; transition: opacity .18s ease; }
+.op-rule { display: block; width: 120px; height: 4px; margin-top: 8px; background: var(--signal-fill); transform: scaleX(0); }
+.op-kicker, .op-name { opacity: 0; transform: translateY(14px); }
+
+#opener.in .op-kicker, #opener.in .op-name {
+  opacity: 1; transform: none;
+  transition: opacity .4s ease, transform .5s cubic-bezier(.16,1,.3,1);
+}
+#opener.in .op-name { transition-delay: .06s; }
+#opener.in .op-rule { transform: scaleX(1); transition: transform .45s cubic-bezier(.16,1,.3,1) .2s; }
+
+#opener.out .op-card { opacity: 0; transform: translateY(-24px); transition: opacity .25s ease, transform .4s ease; }
+#opener.out .op-strip {
+  transform: translateY(-101%);
+  transition: transform .65s cubic-bezier(.76,0,.24,1) calc(var(--i) * 60ms);
+}
+#opener.out { pointer-events: none; }
+#opener.gone { opacity: 0; transition: opacity .2s ease; }

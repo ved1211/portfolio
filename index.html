@@ -21,8 +21,8 @@
 <script>
 /* Light is the default; a saved choice of dark is applied before first paint */
 (function(){try{if(localStorage.getItem('vg-theme')==='dark')document.documentElement.className='dark';}catch(e){}})();
-/* the glass-break opener (src/lib/shatter.ts): cover the page now so it doesn't flash first */
-(function(){try{if(!sessionStorage.getItem('vg-shatter')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('shatter');}catch(e){}})();
+/* the opening reveal (src/lib/opener.ts): cover the page now so it doesn't flash first */
+(function(){try{if(!sessionStorage.getItem('vg-opener')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('opener');}catch(e){}})();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

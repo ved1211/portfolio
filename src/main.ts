@@ -14,11 +14,11 @@ import { initEvidence } from './lib/evidence';
 import { initStack } from './lib/stack';
 import { initRoadmap } from './lib/roadmap';
 import { initVoxelUI } from './three/voxel/ui';
-import { initShatter } from './lib/shatter';
+import { initOpener } from './lib/opener';
 import { $ } from './lib/env';
 
 initTheme();
-initShatter();
+initOpener();
 document.body.classList.add('loaded');
 initNav();
 initScroll();

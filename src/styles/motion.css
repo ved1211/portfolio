@@ -11,7 +11,7 @@
   .hero-h1 .w > i { transform: none; }
   .eyebrow .bar { transform: scaleX(1); }
   html { scroll-behavior: auto; }
-  html.shatter body::after, #shatter { display: none; }
+  html.opener body::after, #opener { display: none; }
 }
 
 /* ── Responsive ───────────────────────────────────────── */
