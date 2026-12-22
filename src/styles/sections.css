@@ -35,12 +35,17 @@ body.loaded .eyebrow .bar { transform: scaleX(1); }
   font-family: var(--font-display);
   font-weight: 700;
   font-stretch: 125%;
-  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-size: clamp(2.3rem, 4.6vw, 3.5rem);
   line-height: 1.02;
   letter-spacing: -0.025em;
-  max-width: 14ch;
+  max-width: 18ch;
   margin-bottom: 22px;
 }
+.hero-h-sub { display: block; max-width: 24ch; margin-top: .5em; font-size: .54em; font-weight: 600; font-stretch: 112%; line-height: 1.2; letter-spacing: -0.015em; }
+/* One line of proof under the intro; the items wrap whole, each after its own marker. */
+.hero-proof { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; padding: 0; margin: -10px 0 32px; font-size: .92rem; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.hero-proof li { position: relative; padding-left: 16px; }
+.hero-proof li::before { content: ''; position: absolute; left: 0; top: .42em; width: 7px; height: 7px; background: var(--signal-fill); }
 
 .hero-h1 {
   font-family: var(--font-display);

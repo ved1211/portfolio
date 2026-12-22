@@ -29,7 +29,7 @@ export function initOpener() {
   const card = document.createElement('div');
   card.className = 'op-card';
   card.innerHTML =
-    '<p class="op-kicker">Product Management · Program Delivery · Growth Marketing</p>' +
+    '<p class="op-kicker">Technical Program Manager</p>' +
     '<p class="op-name">Ved Gawade</p><i class="op-rule"></i>';
   wrap.append(card);
   document.body.append(wrap);
